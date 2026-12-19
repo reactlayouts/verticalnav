@@ -1,9 +1,9 @@
-import { type PropsWithChildren, type ReactElement } from "react";
+import type { PropsWithChildren, ReactElement, MouseEventHandler } from "react";
 import { cssComponent } from "@csscomponents/csscomponents";
 import styles from './Backdrop.module.css';
 
 
-const StyledBackdrop = cssComponent('div', styles.backdrop, {
+const CssBackdrop = cssComponent('div', styles.backdrop, {
     _zIndex: '--zIndex',
     $open: styles.backdropOpen,
 });
@@ -11,18 +11,21 @@ const StyledBackdrop = cssComponent('div', styles.backdrop, {
 export function Backdrop({
     open,
     zIndex = 999999,
+    onClick,
     children,
 }: PropsWithChildren<{
     open: boolean;
     zIndex?: number;
+    onClick: MouseEventHandler<HTMLDivElement>
 }>): ReactElement {
     return (
-        <StyledBackdrop
+        <CssBackdrop
             _zIndex={zIndex}
             $open={open}
+            onClick={onClick}
         >
             {children}
-        </StyledBackdrop>
+        </CssBackdrop>
     )
 }
 
