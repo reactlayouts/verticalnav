@@ -1,5 +1,5 @@
 import type { PropsWithChildren, ReactElement, MouseEventHandler } from "react";
-import { cssComponent } from "@csscomponents/csscomponents";
+import { cssComponent } from "@csscomponents/core";
 import styles from './Backdrop.module.css';
 
 

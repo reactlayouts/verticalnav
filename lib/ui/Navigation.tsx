@@ -1,5 +1,5 @@
 import type { PropsWithChildren, ReactNode } from "react";
-import { cssComponent } from "@csscomponents/csscomponents";
+import { cssComponent } from "@csscomponents/core";
 import { Backdrop } from "./Backdrop/Backdrop";
 import type { NavigationApi } from "./useNavigationApi";
 import style from "./navigation.module.css";
