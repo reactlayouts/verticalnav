@@ -2,28 +2,28 @@ import { useCallback, useState } from "react";
 
 export const useNavigationApi = () => {
     const [open, setOpen] = useState<boolean>(false);
-    const [userMenuOpen, setUserMenuOpen] = useState<boolean>(false);
+    const [bottomMenuOpen, setBottomMenuOpen] = useState<boolean>(false);
     const toggleMenu = useCallback(
         () => setOpen(o => !o),
         []
     );
-    const toggleUserMenu = useCallback(
-        () => setUserMenuOpen(o => !o),
+    const toggleBottomMenu = useCallback(
+        () => setBottomMenuOpen(o => !o),
         []
     );
     const closeMenu = useCallback(() => {
         setOpen(false);
-        setUserMenuOpen(false);
+        setBottomMenuOpen(false);
     }, []);
-    const closeUserMenu = useCallback(() => setUserMenuOpen(o => !o), []);
+    const closeBottomMenu = useCallback(() => setBottomMenuOpen(o => !o), []);
 
     return {
         open,
-        userMenuOpen,
+        bottomMenuOpen,
         toggleMenu,
-        toggleUserMenu,
+        toggleBottomMenu,
         closeMenu,
-        closeUserMenu,
+        closeBottomMenu,
     };
 };
 

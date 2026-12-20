@@ -1,7 +1,9 @@
 import type { PropsWithChildren, ReactNode } from "react";
 import { cssComponent } from "@csscomponents/core";
 import { Backdrop } from "./Backdrop/Backdrop";
+import { BottomMenu } from "./BottomMenu/BottomMenu";
 import type { NavigationApi } from "./useNavigationApi";
+import type { MenuItems } from "./MenuTypes";
 import style from "./navigation.module.css";
 
 const Container = cssComponent('div', style.container, {
@@ -36,25 +38,49 @@ export function NavigationHeader({
     );
 };
 
-type NavigationProps<ItemType extends object> = NavigationApi & {
-    menuItems: ItemType[]
-    renderMenuItem: ((menuItem: ItemType) => ReactNode),
-    selectItemId: (item: ItemType) => string,
-};
+type NavigationProps<
+    ItemType extends object,
+    BottomItemType extends object,
+> = NavigationApi & MenuItems<ItemType> & (
+    | {
+        triggerContent?: never,
+        bottomMenuItems?: never;
+        renderBottomMenuItem?: never,
+        selectBottomItemId?: never,
+    }
+    | {
+        triggerContent: ReactNode;
+        bottomMenuItems: BottomItemType[];
+        renderBottomMenuItem: (menuItem: BottomItemType) => ReactNode,
+        selectBottomItemId: (item: BottomItemType) => string,
+    }
+);
 
 export function NavigationList<
-    ItemType extends object
+    ItemType extends object,
+    BottomItemType extends object,
 >({
     open,
     menuItems,
     toggleMenu,
     closeMenu,
-    // userMenuOpen,
-    // toggleUserMenu,
-    // closeUserMenu,
     renderMenuItem,
     selectItemId,
-}: NavigationProps<ItemType>) {
+    bottomMenuOpen,
+    toggleBottomMenu,
+    closeBottomMenu,
+    triggerContent,
+    bottomMenuItems,
+    renderBottomMenuItem,
+    selectBottomItemId,
+}: NavigationProps<ItemType, BottomItemType>) {
+    const isBottomMenuPresent = (
+        triggerContent &&
+        bottomMenuItems &&
+        !!renderBottomMenuItem &&
+        selectBottomItemId
+    );
+
     return <>
         <Backdrop
             open={open}
@@ -79,22 +105,28 @@ export function NavigationList<
                     </div>
                 ))}
             </Scrollable>
-            {/* <UserMenu
-                isOpen={userMenuOpen}
-                toggle={toggleUserMenu}
-                close={closeUserMenu}
-                onItemClick={closeMenu}
-            /> */}
+            {isBottomMenuPresent && (
+                <BottomMenu
+                    isOpen={bottomMenuOpen}
+                    toggle={toggleBottomMenu}
+                    close={closeBottomMenu}
+                    triggerContent={triggerContent}
+                    menuItems={bottomMenuItems}
+                    renderMenuItem={renderBottomMenuItem}
+                    selectItemId={selectBottomItemId}
+                />
+            )}
         </Container>
     </>;
 };
 
 export function NavigationLayout<
-    ItemType extends object
+    ItemType extends object,
+    BottomItemType extends object,
 >({
     children,
     ...props
-}: PropsWithChildren<NavigationProps<ItemType>>) {
+}: PropsWithChildren<NavigationProps<ItemType, BottomItemType>>) {
     return (
         <NavigationHeader {...props}>
             <NavigationList {...props} />

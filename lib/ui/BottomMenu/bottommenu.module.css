@@ -1,0 +1,53 @@
+.wrap {
+    position: relative;
+    margin: 0 .5rem;
+}
+
+.trigger {
+    display: flex;
+    position: relative;
+    border: none;
+    background: none;
+    padding: 1rem;
+    line-height: 1.5rem;
+    border-top: 1px solid var(--lightaccent);
+    color: var(--lightaccent);
+    font-weight: 400;
+    font-size: 1.15rem;
+    justify-content: space-between;
+    text-align: left;
+    overflow: hidden;
+    &:hover, &.triggerActive {
+        background: var(--lightaccent);
+        color: var(--accent);
+        border-color: var(--accent);
+    }
+    &.triggerActive {
+        background: var(--lightshade);
+    }
+}
+
+.flyout {
+    position: absolute;
+    bottom: 100%;
+    background: var(--accent);
+    border-radius: .5rem .5rem 0 0;
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 400ms ease;
+    width: 100%;
+    outline: none;
+    box-sizing: border-box;
+
+    &.flyoutOpen {
+        max-height: 90vh;
+    }
+}
+
+.menuItem {
+    display: block;
+    padding: 1rem;
+    &:hover {
+        background: var(--transparentshade);
+    }
+}
