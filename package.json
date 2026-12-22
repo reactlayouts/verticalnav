@@ -1,6 +1,6 @@
 {
-  "name": "@slobaum/reactvertnav",
-  "version": "0.0.2",
+  "name": "@reactlayouts/verticalnav",
+  "version": "0.0.3",
   "type": "module",
   "files": [
     "dist"
