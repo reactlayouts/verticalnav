@@ -17,6 +17,7 @@
     justify-content: space-between;
     text-align: left;
     overflow: hidden;
+    cursor: pointer;
     &:hover, &.triggerActive {
         background: var(--lightaccent);
         color: var(--accent);
@@ -47,6 +48,13 @@
 .menuItem {
     display: block;
     padding: 1rem;
+    border: none;
+    width: 100%;
+    font-size: 1rem;
+    background: inherit;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
     &:hover {
         background: var(--transparentshade);
     }

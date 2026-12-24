@@ -4,6 +4,7 @@ import { defineConfig } from "vite";
 import dts from "vite-plugin-dts";
 import postcssGlobalData from '@csstools/postcss-global-data';
 import postcssCustomMedia from 'postcss-custom-media';
+import typedCssModulesPlugin from "vite-plugin-typed-css-modules";
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -13,6 +14,7 @@ export default defineConfig({
       tsconfigPath: "./tsconfig.app.json",
       include: ['lib'],
     }),
+    typedCssModulesPlugin(),
   ],
   css: {
     postcss: {

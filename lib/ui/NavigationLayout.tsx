@@ -6,16 +6,14 @@ import type { NavigationApi } from "./useNavigationApi";
 import type { MenuItems } from "./MenuTypes";
 import style from "./navigation.module.css";
 
-const Container = cssComponent('div', style.container, {
-    $open: style.containerOpen,
+const NavigationPanel = cssComponent('div', style.navigationPanel, {
+    $open: style.navigationPanelOpen,
 });
 const MenuHeaderWrap = cssComponent('div', style.menuHeaderWrap);
 const MenuHeader = cssComponent('div', style.menuHeader);
 const MenuButton = cssComponent('div', style.menuButton);
 const MobileLogo = cssComponent('div', style.mobileLogo);
-const StyledLogo = cssComponent('div', style.styledLogo);
 const DesktopLogo = cssComponent('div', style.desktopLogo);
-const DesktopStyledLogo = cssComponent('div', style.desktopStyledLogo);
 const Scrollable = cssComponent('div', style.scrollable);
 const BodyContent = cssComponent('div', style.bodyContent);
 
@@ -30,7 +28,6 @@ export function NavigationHeader({
                     ≡
                 </MenuButton>
                 <MobileLogo>
-                    <StyledLogo />
                 </MobileLogo>
             </MenuHeader>
             {children}
@@ -38,18 +35,18 @@ export function NavigationHeader({
     );
 };
 
-type NavigationProps<
+export type NavigationProps<
     ItemType extends object,
     BottomItemType extends object,
 > = NavigationApi & MenuItems<ItemType> & (
     | {
-        triggerContent?: never,
+        bottomMenuButtonContent?: never,
         bottomMenuItems?: never;
         renderBottomMenuItem?: never,
         selectBottomItemId?: never,
     }
     | {
-        triggerContent: ReactNode;
+        bottomMenuButtonContent: ReactNode;
         bottomMenuItems: BottomItemType[];
         renderBottomMenuItem: (menuItem: BottomItemType) => ReactNode,
         selectBottomItemId: (item: BottomItemType) => string,
@@ -69,13 +66,13 @@ export function NavigationList<
     bottomMenuOpen,
     toggleBottomMenu,
     closeBottomMenu,
-    triggerContent,
+    bottomMenuButtonContent,
     bottomMenuItems,
     renderBottomMenuItem,
     selectBottomItemId,
 }: NavigationProps<ItemType, BottomItemType>) {
     const isBottomMenuPresent = (
-        triggerContent &&
+        bottomMenuButtonContent &&
         bottomMenuItems &&
         !!renderBottomMenuItem &&
         selectBottomItemId
@@ -87,7 +84,7 @@ export function NavigationList<
             zIndex={990}
             onClick={closeMenu}
         />
-        <Container $open={open}>
+        <NavigationPanel $open={open}>
             <button
                 type="button"
                 className={style.menuButton}
@@ -96,7 +93,6 @@ export function NavigationList<
                 ✕
             </button>
             <DesktopLogo>
-                <DesktopStyledLogo />
             </DesktopLogo>
             <Scrollable>
                 {menuItems.map(item => (
@@ -110,13 +106,13 @@ export function NavigationList<
                     isOpen={bottomMenuOpen}
                     toggle={toggleBottomMenu}
                     close={closeBottomMenu}
-                    triggerContent={triggerContent}
+                    buttonContent={bottomMenuButtonContent}
                     menuItems={bottomMenuItems}
                     renderMenuItem={renderBottomMenuItem}
                     selectItemId={selectBottomItemId}
                 />
             )}
-        </Container>
+        </NavigationPanel>
     </>;
 };
 
@@ -135,4 +131,5 @@ export function NavigationLayout<
             </BodyContent>
         </NavigationHeader>
     )
-}
+};
+

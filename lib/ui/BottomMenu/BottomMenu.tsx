@@ -23,7 +23,7 @@ type BottomMenuProps<
     isOpen: boolean,
     toggle: () => void,
     close: () => void,
-    triggerContent: ReactNode,
+    buttonContent: ReactNode,
 };
 
 function useClickOutside(
@@ -62,7 +62,7 @@ export function BottomMenu<ItemType extends object>({
     menuItems,
     renderMenuItem,
     selectItemId,
-    triggerContent,
+    buttonContent,
 }: BottomMenuProps<ItemType>): ReactNode {
     const flyoutRef = useRef<HTMLDivElement>(null);
     const triggerRef = useRef<HTMLButtonElement>(null);
@@ -84,7 +84,7 @@ export function BottomMenu<ItemType extends object>({
             </Flyout>
         </Wrap>
         <Trigger onClick={toggle} ref={triggerRef}>
-            {triggerContent}
+            {buttonContent}
         </Trigger>
     </>;
 }
