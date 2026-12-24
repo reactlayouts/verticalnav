@@ -4,14 +4,16 @@
 }
 
 .trigger {
+    --borderColor: #777;
+    --borderColorActive: #999; 
     display: flex;
     position: relative;
     border: none;
     background: none;
     padding: 1rem;
     line-height: 1.5rem;
-    border-top: 1px solid var(--lightaccent);
-    color: var(--lightaccent);
+    border-top: 1px solid var(--borderColor);
+    color: var(--borderColor);
     font-weight: 400;
     font-size: 1.15rem;
     justify-content: space-between;
@@ -19,12 +21,12 @@
     overflow: hidden;
     cursor: pointer;
     &:hover, &.triggerActive {
-        background: var(--lightaccent);
-        color: var(--accent);
-        border-color: var(--accent);
+        background: var(--borderColor);
+        color: var(--borderColorActive);
+        border-color: var(--borderColorActive);
     }
     &.triggerActive {
-        background: var(--lightshade);
+        background: var(--borderColorActive);
     }
 }
 
@@ -45,7 +47,7 @@
     }
 }
 
-.menuItem {
+.navItem {
     display: block;
     padding: 1rem;
     border: none;

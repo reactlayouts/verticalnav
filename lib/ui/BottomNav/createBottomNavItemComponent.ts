@@ -3,10 +3,10 @@ import {
     type CssComponent,
     type StylableSource,
 } from "@csscomponents/core";
-import style from './bottommenu.module.css';
+import style from './bottomnav.module.css';
 
-export function createBottomMenuItemComponent<
+export function createBottomNavItemComponent<
     Source extends StylableSource
 >(source: Source): CssComponent<Source> {
-    return cssComponent(source, style.menuItem);
+    return cssComponent(source, style.navItem);
 };

@@ -1,7 +1,8 @@
 .backdrop {
+    --background: #777777c0;
     --zIndex: unset;
 
-    background: #777777c0;
+    background: var(--background);
     backdrop-filter: blur(5px);
     position: fixed;
     top: 0;

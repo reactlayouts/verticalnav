@@ -1,11 +1,11 @@
 import { ReactElement } from "react";
-import { ExampleProps } from "./shared";
+import type { ExampleProps } from "./types";
 import {
-    createMenuItemComponent,
+    createNavItemComponent,
     NavigationLayout,
 } from "../../lib";
 
-const MenuItem = createMenuItemComponent('a');
+const NavItem = createNavItemComponent('a');
 
 export function SimpleExample({
     setExampleName,
@@ -14,14 +14,14 @@ export function SimpleExample({
     return (
       <NavigationLayout
         {...props}
-        renderMenuItem={(item) => (
-          <MenuItem
+        renderNavItem={(item) => (
+          <NavItem
             role="button"
             href="#"
             onClick={() => setExampleName(item.exampleName)}
           >
             {item.label}
-          </MenuItem>
+          </NavItem>
         )}
         selectItemId={(item) => item.label}
       />

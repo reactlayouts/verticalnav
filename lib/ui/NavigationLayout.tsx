@@ -1,17 +1,17 @@
 import type { PropsWithChildren, ReactNode } from "react";
 import { cssComponent } from "@csscomponents/core";
 import { Backdrop } from "./Backdrop/Backdrop";
-import { BottomMenu } from "./BottomMenu/BottomMenu";
+import { BottomNav } from "./BottomNav/BottomMenu";
 import type { NavigationApi } from "./useNavigationApi";
-import type { MenuItems } from "./MenuTypes";
+import type { NavItems } from "./NavTypes";
 import style from "./navigation.module.css";
 
 const NavigationPanel = cssComponent('div', style.navigationPanel, {
     $open: style.navigationPanelOpen,
 });
-const MenuHeaderWrap = cssComponent('div', style.menuHeaderWrap);
-const MenuHeader = cssComponent('div', style.menuHeader);
-const MenuButton = cssComponent('div', style.menuButton);
+const MobileHeaderWrap = cssComponent('div', style.mobileHeaderWrap);
+const MobileHeader = cssComponent('div', style.mobileHeader);
+const MobileToggleButton = cssComponent('div', style.mobileToggleButton);
 const MobileLogo = cssComponent('div', style.mobileLogo);
 const DesktopLogo = cssComponent('div', style.desktopLogo);
 const Scrollable = cssComponent('div', style.scrollable);
@@ -22,33 +22,33 @@ export function NavigationHeader({
     children,
 }: PropsWithChildren<NavigationApi>) {
     return (
-        <MenuHeaderWrap>
-            <MenuHeader>
-                <MenuButton onClick={toggleMenu}>
+        <MobileHeaderWrap>
+            <MobileHeader>
+                <MobileToggleButton onClick={toggleMenu}>
                     ≡
-                </MenuButton>
+                </MobileToggleButton>
                 <MobileLogo>
                 </MobileLogo>
-            </MenuHeader>
+            </MobileHeader>
             {children}
-        </MenuHeaderWrap>
+        </MobileHeaderWrap>
     );
 };
 
 export type NavigationProps<
     ItemType extends object,
     BottomItemType extends object,
-> = NavigationApi & MenuItems<ItemType> & (
+> = NavigationApi & NavItems<ItemType> & (
     | {
-        bottomMenuButtonContent?: never,
-        bottomMenuItems?: never;
-        renderBottomMenuItem?: never,
+        bottomNavButtonContent?: never,
+        bottomNavItems?: never;
+        renderBottomNavItem?: never,
         selectBottomItemId?: never,
     }
     | {
-        bottomMenuButtonContent: ReactNode;
-        bottomMenuItems: BottomItemType[];
-        renderBottomMenuItem: (menuItem: BottomItemType) => ReactNode,
+        bottomNavButtonContent: ReactNode;
+        bottomNavItems: BottomItemType[];
+        renderBottomNavItem: (navItem: BottomItemType) => ReactNode,
         selectBottomItemId: (item: BottomItemType) => string,
     }
 );
@@ -58,23 +58,23 @@ export function NavigationList<
     BottomItemType extends object,
 >({
     open,
-    menuItems,
+    navItems,
     toggleMenu,
     closeMenu,
-    renderMenuItem,
+    renderNavItem,
     selectItemId,
     bottomMenuOpen,
     toggleBottomMenu,
     closeBottomMenu,
-    bottomMenuButtonContent,
-    bottomMenuItems,
-    renderBottomMenuItem,
+    bottomNavButtonContent,
+    bottomNavItems,
+    renderBottomNavItem,
     selectBottomItemId,
 }: NavigationProps<ItemType, BottomItemType>) {
-    const isBottomMenuPresent = (
-        bottomMenuButtonContent &&
-        bottomMenuItems &&
-        !!renderBottomMenuItem &&
+    const isBottomNavPresent = (
+        bottomNavButtonContent &&
+        bottomNavItems &&
+        !!renderBottomNavItem &&
         selectBottomItemId
     );
 
@@ -87,7 +87,7 @@ export function NavigationList<
         <NavigationPanel $open={open}>
             <button
                 type="button"
-                className={style.menuButton}
+                className={style.mobileToggleButton}
                 onClick={toggleMenu}
             >
                 ✕
@@ -95,20 +95,20 @@ export function NavigationList<
             <DesktopLogo>
             </DesktopLogo>
             <Scrollable>
-                {menuItems.map(item => (
+                {navItems.map(item => (
                     <div key={selectItemId(item)}>
-                        {renderMenuItem(item)}
+                        {renderNavItem(item)}
                     </div>
                 ))}
             </Scrollable>
-            {isBottomMenuPresent && (
-                <BottomMenu
+            {isBottomNavPresent && (
+                <BottomNav
                     isOpen={bottomMenuOpen}
                     toggle={toggleBottomMenu}
                     close={closeBottomMenu}
-                    buttonContent={bottomMenuButtonContent}
-                    menuItems={bottomMenuItems}
-                    renderMenuItem={renderBottomMenuItem}
+                    buttonContent={bottomNavButtonContent}
+                    navItems={bottomNavItems}
+                    renderNavItem={renderBottomNavItem}
                     selectItemId={selectBottomItemId}
                 />
             )}

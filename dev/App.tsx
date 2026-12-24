@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import './App.css'
 import { useNavigationApi } from '../lib';
-import type { ExampleItemType, ExampleName } from './examples/shared';
+import type { ExampleName } from './examples/types';
 import { DefaultExample } from './examples/defaultExample';
 import { SimpleExample } from './examples/simpleExample';
 
@@ -10,11 +10,13 @@ const examples = {
   'simpleExample': SimpleExample,
 } as const;
 
-const menuItems = Object.keys(examples).map((exampleName) => {
+const navItems = (
+  Object.keys(examples) as (keyof typeof examples)[]
+).map((exampleName) => {
   return {
     label: exampleName,
     exampleName,
-  } as ExampleItemType;
+  };
 });
 
 export function App() {
@@ -27,12 +29,8 @@ export function App() {
     <>
       <Component
         {...navigationApi}
-        menuItems={menuItems}
+        navItems={navItems}
         setExampleName={setExampleName}
-
-        // these should be overwritten by the examples
-        renderMenuItem={(item) => item.label}
-        selectItemId={(item) => item.label}
       >
         <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur quis quam purus. Ut ullamcorper velit sed ex finibus, ut laoreet lacus elementum. In hac habitasse platea dictumst. Nunc nunc ligula, euismod eu mi ut, consectetur ultrices orci. Aliquam erat volutpat. Pellentesque sodales mauris at efficitur interdum. Sed fermentum lacinia pulvinar. Vivamus blandit ultrices libero non finibus. Fusce fermentum et ante posuere laoreet. Integer mollis mi odio, a faucibus massa posuere sed. Vestibulum malesuada velit augue, vitae porta felis pretium ac.</p>
         <p>Pellentesque metus ex, porta sit amet facilisis quis, rutrum vel lacus. Ut bibendum, turpis vel viverra semper, orci ligula rhoncus quam, ac mattis sem ligula ut tellus. Phasellus mattis vitae orci vel blandit. Aliquam egestas id metus vel dictum. Etiam quis venenatis turpis, sit amet porttitor nunc. Sed at magna nec sem efficitur gravida. Duis et sollicitudin ante, nec cursus quam.</p>

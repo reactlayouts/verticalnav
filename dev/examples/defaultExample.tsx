@@ -1,13 +1,13 @@
 import { ReactElement } from "react";
-import { ExampleProps } from "./shared";
+import type { ExampleProps } from "./types";
 import {
-    createBottomMenuItemComponent,
-    createMenuItemComponent,
+    createBottomNavItemComponent,
+    createNavItemComponent,
     NavigationLayout,
 } from "../../lib";
 
-const MenuItem = createMenuItemComponent('button');
-const BottomMenuItem = createBottomMenuItemComponent('button');
+const NavItem = createNavItemComponent('button');
+const BottomNavItem = createBottomNavItemComponent('button');
 
 export function DefaultExample({
     setExampleName,
@@ -18,24 +18,24 @@ export function DefaultExample({
     return (
       <NavigationLayout
         {...props}
-        renderMenuItem={(item) => (
-          <MenuItem
+        renderNavItem={(item) => (
+          <NavItem
             type="button"
             onClick={() => setExampleName(item.exampleName)}
           >
             {item.label}
-          </MenuItem>
+          </NavItem>
         )}
         selectItemId={(item) => item.label}
 
-        bottomMenuButtonContent={"Open bottom menu"}
-        bottomMenuItems={[
+        bottomNavButtonContent={"Open bottom nav"}
+        bottomNavItems={[
           { label: 'Bottom A' },
           { label: 'Bottom B' },
           { label: 'Bottom C' },
         ]}
-        renderBottomMenuItem={(item) => (
-          <BottomMenuItem>{item.label}</BottomMenuItem>
+        renderBottomNavItem={(item) => (
+          <BottomNavItem>{item.label}</BottomNavItem>
         )}
         selectBottomItemId={(item) => item.label}
       />

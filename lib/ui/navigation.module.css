@@ -3,15 +3,18 @@
     --width: 300px;
     --buttonSize: 3rem;
 
-    --darkshade: #3b3b3b;
-    --darkaccent: #7a7a7a;
+    --navBackground: #3b3b3b;
+    --navContentBorder: #7a7a7a;
+    --navOutsideBorder: #5b5b5b;
+    --navItemHoverBackground: #979797;
+    --mobileHeaderBackground: #4b4b4b;
+    --mobileHeaderBorder: #5b5b5b;
+    --mobileToggleButtonBackground: #5b5b5b;
+    --mobileToggleButtonColor: #eeeeee;
+    --mobileToggleButtonBorder: #6b6b6b;
+
     --accent: #535353;
     --lightshade: #f8f8f8;
-    --lightaccent: #979797;
-    --transparentaccent: #77777770; 
-    --transparentthick: #777777c0; 
-    --transparentshade: #7b7b7b25;
-    --transparentbarely: #777777f0;
 }
 
 .navigationPanel {
@@ -24,8 +27,8 @@
     max-width: var(--width);
     box-sizing: border-box;
     height: 100%;
-    background: var(--darkshade);
-    border-right: 3px solid var(--accent);
+    background: var(--navBackground);
+    border-right: 3px solid var(--navOutsideBorder);
     transition: left .25s ease;
     font-size: 1.15rem;
     z-index: var(--zIndex);
@@ -38,15 +41,15 @@
     }
 }
 
-.menuButton {
+.mobileToggleButton {
     width: var(--buttonSize);
     height: var(--buttonSize);
 
-    background: var(--accent);
+    background: var(--mobileToggleButtonBackground);
     border: none;
-    color: var(--lightshade);
+    color: var(--mobileToggleButtonColor);
     border-radius: .3rem;
-    border: 1px solid var(--lightaccent);
+    border: 1px solid var(--mobileToggleButtonBorder);
     font-size: 2rem;
     margin: .5rem;
     font-weight: 700;
@@ -59,14 +62,14 @@
     }
 }
 
-.menuItem {
+.navItem {
     display: block;
     padding: 1rem 2rem;
     line-height: 1.5rem;
     border: none;
-    border-bottom: 1px solid var(--darkaccent);
+    border-bottom: 1px solid var(--navContentBorder);
     &:first-of-type {
-        border-top: 1px solid var(--darkaccent);
+        border-top: 1px solid var(--navContentBorder);
     }
     color: var(--lightshade);
     font-weight: 600;
@@ -78,7 +81,7 @@
     cursor: pointer;
     box-sizing: border-box;
     &:hover, &.active {
-        background: var(--lightaccent);
+        background: var(--navItemHoverBackground);
         color: var(--accent);
         border-color: var(--accent);
     }
@@ -87,7 +90,7 @@
     }
 }
 
-.menuHeaderWrap {
+.mobileHeaderWrap {
     display: flex;
     flex-direction: column;
     flex: 1;
@@ -103,9 +106,9 @@
     }
 }
 
-.menuHeader {
-    background: var(--darkaccent);
-    border-bottom: 2px solid var(--accent);
+.mobileHeader {
+    background: var(--mobileHeaderBackground);
+    border-bottom: 2px solid var(--mobileHeaderBorder);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -129,7 +132,7 @@
 .desktopLogo {
     display: none;
     color: var(--lightshade);
-    background-color: var(--darkaccent);
+    background-color: var(--navContentBorder);
     border-bottom: 2px solid var(--lightshade);
     text-align: center;
     font-size: 1.5rem;

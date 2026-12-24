@@ -5,8 +5,8 @@ import {
     type RefObject,
 } from 'react';
 import { cssComponent } from '@csscomponents/core';
-import type { MenuItems } from '../MenuTypes';
-import style from './bottommenu.module.css';
+import type { NavItems } from '../NavTypes';
+import style from './bottomnav.module.css';
 
 
 const Wrap = cssComponent('div', style.wrap);
@@ -17,9 +17,9 @@ const Flyout = cssComponent('div', style.flyout, {
     $open: style.flyoutOpen,
 });
 
-type BottomMenuProps<
+type BottomNavProps<
     ItemType extends object
-> = MenuItems<ItemType> & {
+> = NavItems<ItemType> & {
     isOpen: boolean,
     toggle: () => void,
     close: () => void,
@@ -55,15 +55,15 @@ function useClickOutside(
     }, [isOpen, close, flyoutRef, triggerRef]);
 }
 
-export function BottomMenu<ItemType extends object>({
+export function BottomNav<ItemType extends object>({
     isOpen,
     toggle,
     close,
-    menuItems,
-    renderMenuItem,
+    navItems,
+    renderNavItem,
     selectItemId,
     buttonContent,
-}: BottomMenuProps<ItemType>): ReactNode {
+}: BottomNavProps<ItemType>): ReactNode {
     const flyoutRef = useRef<HTMLDivElement>(null);
     const triggerRef = useRef<HTMLButtonElement>(null);
 
@@ -76,9 +76,9 @@ export function BottomMenu<ItemType extends object>({
                 ref={flyoutRef}
                 tabIndex={isOpen ? 0 : -1}
             >
-                {menuItems.map(item => (
+                {navItems.map(item => (
                     <div key={selectItemId(item)}>
-                        {renderMenuItem(item)}
+                        {renderNavItem(item)}
                     </div>
                 ))}
             </Flyout>

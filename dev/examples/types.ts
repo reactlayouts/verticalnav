@@ -1,5 +1,5 @@
 import { PropsWithChildren } from "react";
-import { NavigationProps } from "../../lib";
+import type { NavigationProps, NavigationApi } from "../../lib";
 
 export type ExampleName = (
     | 'defaultExample'
@@ -14,7 +14,8 @@ export type ExampleItemType = {
 export type ExampleProps<
     BottomItemType extends object,
 > = PropsWithChildren<
-    NavigationProps<ExampleItemType, BottomItemType> & {
+    NavigationApi & {
+        navItems: NavigationProps<ExampleItemType, BottomItemType>['navItems'],
         setExampleName: (example: ExampleName) => void;
     }
 >;
