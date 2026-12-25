@@ -18,13 +18,13 @@ const Scrollable = cssComponent('div', style.scrollable);
 const BodyContent = cssComponent('div', style.bodyContent);
 
 export function NavigationHeader({
-    toggleMenu,
+    toggleNav,
     children,
 }: PropsWithChildren<NavigationApi>) {
     return (
         <MobileHeaderWrap>
             <MobileHeader>
-                <MobileToggleButton onClick={toggleMenu}>
+                <MobileToggleButton onClick={toggleNav}>
                     ≡
                 </MobileToggleButton>
                 <MobileLogo>
@@ -59,13 +59,13 @@ export function NavigationList<
 >({
     open,
     navItems,
-    toggleMenu,
-    closeMenu,
+    toggleNav,
+    closeNav,
     renderNavItem,
     selectItemId,
-    bottomMenuOpen,
-    toggleBottomMenu,
-    closeBottomMenu,
+    bottomNavOpen,
+    toggleBottomNav,
+    closeBottomNav,
     bottomNavButtonContent,
     bottomNavItems,
     renderBottomNavItem,
@@ -82,13 +82,13 @@ export function NavigationList<
         <Backdrop
             open={open}
             zIndex={990}
-            onClick={closeMenu}
+            onClick={closeNav}
         />
         <NavigationPanel $open={open}>
             <button
                 type="button"
                 className={style.mobileToggleButton}
-                onClick={toggleMenu}
+                onClick={toggleNav}
             >
                 ✕
             </button>
@@ -103,9 +103,9 @@ export function NavigationList<
             </Scrollable>
             {isBottomNavPresent && (
                 <BottomNav
-                    isOpen={bottomMenuOpen}
-                    toggle={toggleBottomMenu}
-                    close={closeBottomMenu}
+                    isOpen={bottomNavOpen}
+                    toggle={toggleBottomNav}
+                    close={closeBottomNav}
                     buttonContent={bottomNavButtonContent}
                     navItems={bottomNavItems}
                     renderNavItem={renderBottomNavItem}
