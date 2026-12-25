@@ -1,7 +1,7 @@
 import type { PropsWithChildren, ReactNode } from "react";
 import { cssComponent } from "@csscomponents/core";
 import { Backdrop } from "./Backdrop/Backdrop";
-import { BottomNav } from "./BottomNav/BottomMenu";
+import { BottomNav } from "./BottomNav/BottomNav";
 import type { NavigationApi } from "./useNavigationApi";
 import type { NavItems } from "./NavTypes";
 import style from "./navigation.module.css";

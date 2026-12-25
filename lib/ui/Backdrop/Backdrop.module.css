@@ -1,5 +1,5 @@
 .backdrop {
-    --background: #777777c0;
+    --background: #222222c0;
     --zIndex: unset;
 
     background: var(--background);
@@ -22,3 +22,4 @@
         display: none;
     }
 }
+
